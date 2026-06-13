@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pac-Game — a Pac-Man clone</title>
+  <meta name="description" content="A faithful Pac-Man clone built with plain HTML, CSS and vanilla JavaScript. Eat the pellets, dodge the ghosts." />
+  <meta name="theme-color" content="#0b1020" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pac-Game" />
+  <meta property="og:description" content="A faithful Pac-Man clone built with vanilla JavaScript." />
+  <meta property="og:url" content="https://caiomsi.github.io/pac-game/" />
+  <link rel="canonical" href="https://caiomsi.github.io/pac-game/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div class="hud-block">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">High</span>
+        <span class="hud-value" id="high-score">0</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">Lives</span>
+        <span class="hud-value" id="lives" aria-label="lives remaining">●●●</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="448" height="480" aria-label="Pac-Man game board"></canvas>
+
+      <!-- Overlays -->
+      <div class="overlay" id="overlay-start">
+        <h1 class="overlay-title">PAC<span class="dot">·</span>GAME</h1>
+        <p class="overlay-text">Eat all the pellets. Avoid the ghosts.<br />Grab a power pellet to turn the tables.</p>
+        <button class="btn" id="btn-start" type="button">Start</button>
+        <p class="overlay-hint">Arrows / WASD to move · P to pause</p>
+      </div>
+
+      <div class="overlay hidden" id="overlay-end">
+        <h2 class="overlay-title" id="end-title">Game Over</h2>
+        <p class="overlay-text" id="end-text">Final score: 0</p>
+        <button class="btn" id="btn-restart" type="button">Play again</button>
+      </div>
+
+      <div class="overlay overlay--mini hidden" id="overlay-pause">
+        <h2 class="overlay-title">Paused</h2>
+        <p class="overlay-hint">Press P to resume</p>
+      </div>
+    </div>
+
+    <!-- On-screen controls for touch devices -->
+    <div class="dpad" id="dpad" aria-hidden="true">
+      <button class="dpad-btn dpad-up"    data-dir="up"    type="button">▲</button>
+      <button class="dpad-btn dpad-left"  data-dir="left"  type="button">◀</button>
+      <button class="dpad-btn dpad-right" data-dir="right" type="button">▶</button>
+      <button class="dpad-btn dpad-down"  data-dir="down"  type="button">▼</button>
+    </div>
+
+    <footer class="credit">Built with vanilla JS · <a href="https://github.com/caiomsi/pac-game">source</a></footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

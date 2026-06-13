@@ -1,0 +1,187 @@
+/* ---- Design tokens ---- */
+:root {
+  --bg: #0b1020;
+  --bg-deep: #060912;
+  --maze: #2a3df5;          /* classic blue walls */
+  --maze-glow: #4a5cff;
+  --pellet: #ffd9a0;
+  --pacman: #ffe600;
+  --text: #e9ecff;
+  --muted: #8a93c2;
+  --accent: #ffd900;
+
+  --ghost-blinky: #ff0000;
+  --ghost-pinky: #ffb8ff;
+  --ghost-inky: #00ffff;
+  --ghost-clyde: #ffb852;
+  --ghost-frightened: #2121de;
+  --ghost-frightened-flash: #ffffff;
+
+  --font: 'Press Start 2P', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at 50% 0%, #131a36 0%, var(--bg) 45%, var(--bg-deep) 100%);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.2rem);
+  padding: clamp(0.8rem, 3vw, 2rem) 1rem 2rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---- HUD ---- */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 448px;
+  gap: 1rem;
+}
+.hud-block { display: flex; flex-direction: column; gap: 0.4rem; }
+.hud-block:last-child { align-items: flex-end; }
+.hud-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.hud-value {
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(255, 217, 0, 0.45);
+}
+#lives { color: var(--pacman); letter-spacing: 0.15em; }
+
+/* ---- Stage / canvas ---- */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  aspect-ratio: 448 / 480;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px rgba(74, 92, 255, 0.35),
+    0 18px 50px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(42, 61, 245, 0.25);
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+/* ---- Overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(6, 9, 18, 0.86);
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  animation: fade-in 0.25s ease both;
+}
+.overlay--mini { background: rgba(6, 9, 18, 0.6); }
+.overlay.hidden { display: none; }
+
+.overlay-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 6vw, 2rem);
+  color: var(--pacman);
+  text-shadow: 0 0 18px rgba(255, 230, 0, 0.5);
+  line-height: 1.3;
+}
+.overlay-title .dot { color: var(--ghost-inky); }
+.overlay-text {
+  margin: 0;
+  font-size: 0.6rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+.overlay-hint {
+  margin: 0;
+  font-size: 0.5rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  color: #0b1020;
+  background: var(--pacman);
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.8rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 24px rgba(255, 230, 0, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 34px rgba(255, 230, 0, 0.6); }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+/* ---- D-pad (touch) ---- */
+.dpad {
+  display: none;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 64px);
+  gap: 6px;
+  margin-top: 0.4rem;
+  touch-action: none;
+}
+.dpad-btn {
+  font-size: 1.2rem;
+  color: var(--text);
+  background: rgba(42, 61, 245, 0.18);
+  border: 2px solid rgba(74, 92, 255, 0.5);
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dpad-btn:active { background: rgba(74, 92, 255, 0.5); }
+.dpad-up    { grid-column: 2; grid-row: 1; }
+.dpad-left  { grid-column: 1; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.dpad-down  { grid-column: 2; grid-row: 3; }
+
+/* Show the d-pad on coarse-pointer / small screens */
+@media (hover: none) and (pointer: coarse) {
+  .dpad { display: grid; }
+}
+
+.credit {
+  font-size: 0.5rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.credit a { color: var(--ghost-inky); text-decoration: none; }
+.credit a:hover { text-decoration: underline; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
